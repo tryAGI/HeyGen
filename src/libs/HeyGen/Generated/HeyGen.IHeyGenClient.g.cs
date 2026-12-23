@@ -100,6 +100,11 @@ namespace HeyGen
         public CreateVideoApiClient CreateVideoApi { get; }
 
         /// <summary>
+        /// Typed yes/no, choice and score decisions about text, images, video and audio.
+        /// </summary>
+        public DecisionsClient Decisions { get; }
+
+        /// <summary>
         ///
         /// </summary>
         public ListsClient Lists { get; }

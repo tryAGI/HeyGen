@@ -94,6 +94,16 @@ namespace HeyGen
         };
 
         /// <summary>
+        /// Typed yes/no, choice and score decisions about text, images, video and audio.
+        /// </summary>
+        public DecisionsClient Decisions => new DecisionsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+            AutoSDKServerConfiguration = AutoSDKServerConfiguration,
+        };
+
+        /// <summary>
         ///
         /// </summary>
         public ListsClient Lists => new ListsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)

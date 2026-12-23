@@ -8,6 +8,7 @@
 ## Features 🔥
 - Fully generated C# SDK based on [official HeyGen OpenAPI specification](https://raw.githubusercontent.com/tryAGI/HeyGen/main/heygen.yaml) using [AutoSDK](https://github.com/HavenDV/AutoSDK)
 - Same day update to support new features
+- HeyGen Decision 1 -- ask typed yes/no, choice and score questions about text, images, videos and audio with `client.Decisions.CreateDecisionAsync`
 - Updated and supported automatically if there are no breaking changes
 - All modern .NET features - nullability, trimming, NativeAOT, etc.
 - Support .Net Framework/.Net Standard 2.0
