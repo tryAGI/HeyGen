@@ -11,18 +11,42 @@ namespace HeyGen
         DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
         Converters = new global::System.Type[]
         {
+            typeof(global::HeyGen.JsonConverters.DecisionAssetTypeJsonConverter),
+
+            typeof(global::HeyGen.JsonConverters.DecisionAssetTypeNullableJsonConverter),
+
+            typeof(global::HeyGen.JsonConverters.DecisionTypeJsonConverter),
+
+            typeof(global::HeyGen.JsonConverters.DecisionTypeNullableJsonConverter),
+
             typeof(global::HeyGen.JsonConverters.UnixTimestampJsonConverter),
         })]
     #pragma warning restore CS3016
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.JsonSerializerContextTypes))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<object>), TypeInfoPropertyName = "SystemCollectionsGeneric_ObjectList")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.V2VideoGenerateRequest))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.V2VideoGenerateRequestDimension))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.CreateDecisionRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.DecisionAssets))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::HeyGen.DecisionQuestion>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.DecisionQuestion))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::HeyGen.DecisionAsset>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.DecisionAsset))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.DecisionAssetType), TypeInfoPropertyName = "DecisionAssetType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.DecisionType), TypeInfoPropertyName = "DecisionType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.CreateDecisionResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.Decision))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::HeyGen.DecisionAnswer>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.DecisionAnswer))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.DecisionUsage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, double>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, string>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(long))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.V2VideoGenerateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.V2VideoGenerateRequestDimension))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::HeyGen.V2VideoGenerateRequestVideoInput>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.V2VideoGenerateRequestVideoInput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::HeyGen.V2VideoGenerateRequestVideoInputCharacter))]

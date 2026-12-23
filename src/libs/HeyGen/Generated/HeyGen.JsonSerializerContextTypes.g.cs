@@ -38,119 +38,183 @@ namespace HeyGen
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2VideoGenerateRequest? Type0 { get; set; }
+        public global::HeyGen.CreateDecisionRequest? Type0 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public object? Type1 { get; set; }
+        public string? Type1 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2VideoGenerateRequestDimension? Type2 { get; set; }
+        public object? Type2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public double? Type3 { get; set; }
+        public global::HeyGen.DecisionAssets? Type3 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public bool? Type4 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::HeyGen.DecisionQuestion>? Type4 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string? Type5 { get; set; }
+        public global::HeyGen.DecisionQuestion? Type5 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::HeyGen.V2VideoGenerateRequestVideoInput>? Type6 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::HeyGen.DecisionAsset>? Type6 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2VideoGenerateRequestVideoInput? Type7 { get; set; }
+        public global::HeyGen.DecisionAsset? Type7 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2VideoGenerateRequestVideoInputCharacter? Type8 { get; set; }
+        public global::HeyGen.DecisionAssetType? Type8 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2VideoGenerateRequestVideoInputVoice? Type9 { get; set; }
+        public global::HeyGen.DecisionType? Type9 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2TemplateGenerateRequest? Type10 { get; set; }
+        public global::HeyGen.CreateDecisionResponse? Type10 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2TemplateGenerateRequestDimension? Type11 { get; set; }
+        public global::HeyGen.Decision? Type11 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2TemplateGenerateRequestVariables? Type12 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::HeyGen.DecisionAnswer>? Type12 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2TemplateGenerateRequestVariablesFirstName? Type13 { get; set; }
+        public global::HeyGen.DecisionAnswer? Type13 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2TemplateGenerateRequestVariablesFirstNameProperties? Type14 { get; set; }
+        public global::HeyGen.DecisionUsage? Type14 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V2VideoTranslateRequest? Type15 { get; set; }
+        public double? Type15 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingNewRequest? Type16 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, double>? Type16 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingStartRequest? Type17 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, string>? Type17 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingStartRequestSdp? Type18 { get; set; }
+        public long? Type18 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingIceRequest? Type19 { get; set; }
+        public global::HeyGen.V2VideoGenerateRequest? Type19 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingIceRequestCandidate? Type20 { get; set; }
+        public global::HeyGen.V2VideoGenerateRequestDimension? Type20 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingTaskRequest? Type21 { get; set; }
+        public bool? Type21 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingStopRequest? Type22 { get; set; }
+        public global::System.Collections.Generic.IList<global::HeyGen.V2VideoGenerateRequestVideoInput>? Type22 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.StreamingInterruptRequest? Type23 { get; set; }
+        public global::HeyGen.V2VideoGenerateRequestVideoInput? Type23 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.V1WebhookEndpointAddRequest? Type24 { get; set; }
+        public global::HeyGen.V2VideoGenerateRequestVideoInputCharacter? Type24 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<object>? Type25 { get; set; }
+        public global::HeyGen.V2VideoGenerateRequestVideoInputVoice? Type25 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.PersonalizedVideoAddContactRequest? Type26 { get; set; }
+        public global::HeyGen.V2TemplateGenerateRequest? Type26 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::HeyGen.PersonalizedVideoAddContactRequestVariablesListItem>? Type27 { get; set; }
+        public global::HeyGen.V2TemplateGenerateRequestDimension? Type27 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HeyGen.PersonalizedVideoAddContactRequestVariablesListItem? Type28 { get; set; }
+        public global::HeyGen.V2TemplateGenerateRequestVariables? Type28 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.V2TemplateGenerateRequestVariablesFirstName? Type29 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.V2TemplateGenerateRequestVariablesFirstNameProperties? Type30 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.V2VideoTranslateRequest? Type31 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingNewRequest? Type32 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingStartRequest? Type33 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingStartRequestSdp? Type34 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingIceRequest? Type35 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingIceRequestCandidate? Type36 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingTaskRequest? Type37 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingStopRequest? Type38 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.StreamingInterruptRequest? Type39 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.V1WebhookEndpointAddRequest? Type40 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<object>? Type41 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.PersonalizedVideoAddContactRequest? Type42 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::HeyGen.PersonalizedVideoAddContactRequestVariablesListItem>? Type43 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HeyGen.PersonalizedVideoAddContactRequestVariablesListItem? Type44 { get; set; }
 
         /// <summary>
         ///

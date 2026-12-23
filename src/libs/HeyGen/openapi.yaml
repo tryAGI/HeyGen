@@ -833,7 +833,169 @@ paths:
       responses:
         '200':
           description: ''
+  /v3/models/decisions:
+    post:
+      tags:
+        - Decisions
+      summary: Create a decision
+      description: >-
+        Answers typed yes/no, choice and score questions about shared text, images,
+        videos and audio in one synchronous call. The model hears audio directly.
+        Requires an API key with the assets:write scope; trial keys are not accepted.
+        There is no idempotency key, so a repeated request is charged again.
+      operationId: createDecision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDecisionRequest'
+      responses:
+        '200':
+          description: The answers, under the same names as the questions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateDecisionResponse'
 components:
+  schemas:
+    CreateDecisionRequest:
+      type: object
+      required: [state, questions]
+      properties:
+        model:
+          type: string
+          description: heygen-decision-1-turbo (default) or heygen-decision-1.
+          example: heygen-decision-1-turbo
+        state:
+          description: The material to evaluate, as a string, a JSON object or a JSON array.
+        assets:
+          $ref: '#/components/schemas/DecisionAssets'
+        questions:
+          type: object
+          description: 1 to 400 questions by name. Each question reads the shared input again.
+          additionalProperties:
+            $ref: '#/components/schemas/DecisionQuestion'
+    DecisionAssets:
+      type: object
+      description: Media shared by all questions, by name.
+      properties:
+        images:
+          type: object
+          description: Up to 100 JPEG, PNG or WebP images.
+          additionalProperties:
+            $ref: '#/components/schemas/DecisionAsset'
+        videos:
+          type: object
+          description: Up to 10 MP4, WebM or MOV videos of 0.5 to 60 seconds, heard with their sound.
+          additionalProperties:
+            $ref: '#/components/schemas/DecisionAsset'
+        audios:
+          type: object
+          description: Up to 10 WAV, MP3, FLAC, OGG, M4A, AAC or WebM clips of at most 30 minutes.
+          additionalProperties:
+            $ref: '#/components/schemas/DecisionAsset'
+    DecisionAsset:
+      type: object
+      required: [type]
+      description: One asset. Set the field that its type names; base64 also needs media_type.
+      properties:
+        type:
+          type: string
+          enum: [url, asset_id, base64]
+        url:
+          type: string
+          description: Public HTTPS address, for type url.
+        asset_id:
+          type: string
+          description: Uploaded asset, for type asset_id.
+        media_type:
+          type: string
+          description: MIME type of data, for type base64.
+          example: audio/wav
+        data:
+          type: string
+          description: Base64 text, for type base64. The whole request can have at most 32 MiB.
+    DecisionQuestion:
+      type: object
+      required: [type]
+      properties:
+        type:
+          $ref: '#/components/schemas/DecisionType'
+        instructions:
+          description: The question or rule, as text or JSON. The question name is used without it.
+        criteria:
+          description: >-
+            noul: optional "true" and "false" descriptions. choice: 1 to 255 named options.
+            score: an array of 1 to 10 level descriptions from low to high.
+    DecisionType:
+      type: string
+      enum: [noul, choice, score]
+    CreateDecisionResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Decision'
+    Decision:
+      type: object
+      required: [id, model, answers, usage]
+      properties:
+        id:
+          type: string
+        request_id:
+          type: string
+        model:
+          type: string
+        answers:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/DecisionAnswer'
+        usage:
+          $ref: '#/components/schemas/DecisionUsage'
+    DecisionAnswer:
+      type: object
+      required: [type]
+      description: One answer. The field that its type names has the value.
+      properties:
+        type:
+          $ref: '#/components/schemas/DecisionType'
+        noul:
+          type: number
+          format: double
+          description: Probability that the statement is true, from 0 to 1.
+        choice:
+          type: string
+          description: The option with the highest probability.
+        score:
+          type: number
+          format: double
+          description: Probability-weighted level index.
+        probabilities:
+          type: object
+          description: Probability of each option or level index.
+          additionalProperties:
+            type: number
+            format: double
+        legend:
+          type: object
+          description: Level description by index.
+          additionalProperties:
+            type: string
+        confidence:
+          type: number
+          format: double
+          description: Concentration of the distribution. Absent for noul.
+    DecisionUsage:
+      type: object
+      required: [input_tokens, output_tokens]
+      properties:
+        input_tokens:
+          type: integer
+          format: int64
+        output_tokens:
+          type: integer
+          format: int64
   securitySchemes:
     apiKey:
       type: apiKey
@@ -842,6 +1004,8 @@ components:
 security:
   - apiKey: []
 tags:
+  - name: Decisions
+    description: Typed yes/no, choice and score decisions about text, images, video and audio.
   - name: Lists
   - name: Create Video API
     description: >-
